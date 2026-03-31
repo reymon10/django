@@ -1,0 +1,96 @@
+<style>
+  body {
+	font-family: Arial, sans-serif;
+	margin: 24px;
+	color: #1f2937;
+	background: #f3f4f6;
+  }
+
+  .page {
+	max-width: 900px;
+	margin: 0 auto;
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	padding: 20px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .header {
+	margin-bottom: 20px;
+  }
+
+  .title {
+	margin: 0;
+	font-size: 28px;
+	color: #111827;
+  }
+
+  .subtitle {
+	margin-top: 6px;
+	color: #6b7280;
+	font-size: 14px;
+  }
+
+  .card {
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	overflow: hidden;
+  }
+
+  .row {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #f3f4f6;
+  }
+
+  .row:last-child {
+	border-bottom: none;
+  }
+
+  .label {
+	color: #6b7280;
+	font-weight: 600;
+  }
+
+  .value {
+	color: #111827;
+	word-break: break-word;
+  }
+
+  @media (max-width: 700px) {
+	.row {
+	  grid-template-columns: 1fr;
+	  gap: 4px;
+	}
+  }
+</style>
+
+<div class="page">
+  <div class="header">
+	<h1 class="title">{{ customer.person.name }}</h1>
+	<p class="subtitle">Customer detail</p>
+  </div>
+
+  <div class="card">
+	<div class="row">
+	  <div class="label">Identification Number</div>
+	  <div class="value">{{ customer.person.identificationNumber }}</div>
+	</div>
+	<div class="row">
+	  <div class="label">Address</div>
+	  <div class="value">{{ customer.person.address }}</div>
+	</div>
+	<div class="row">
+	  <div class="label">Phone</div>
+	  <div class="value">{{ customer.person.phone }}</div>
+	</div>
+	<div class="row">
+	  <div class="label">State</div>
+	  <div class="value">{{ customer.state }}</div>
+	</div>
+  </div>
+</div>
+
